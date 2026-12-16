@@ -1,4 +1,4 @@
-# graph-engineering-lab
+# Graph-based agent workflows
 
 A minimal, dependency-free graph runtime for coordinating agent loops — plus
 an auditor that tells you when your graph shouldn't exist. Every demo runs
@@ -47,40 +47,23 @@ a working artifact in this repo:
 
 | File | Responsibility |
 |---|---|
-| `graphlab/state.py` | `TypedState`: schema-validated, permission-checked shared state with a per-write audit log and deep-copy snapshots |
-| `graphlab/graph.py` | `Node`, `Edge`, `Graph.run()`: conditional routing, loop brakes (`max_steps`), per-run token budgets, replay-safety guard |
-| `graphlab/checkpoints.py` | `Checkpointer`: snapshot after every node; `replay()` restores a snapshot and continues, refusing non-idempotent re-execution unless forced |
-| `graphlab/routing.py` | `code_route` (deterministic predicates) vs `StubModelRouter` (sampled decisions, the debugging hazard) |
-| `graphlab/review.py` | `make_reviewer()`: different-model, fresh-context, evidence-anchored, read-only review nodes |
-| `graphlab/audit.py` | Napkin test, collapse candidates, token-cost estimate, and the reach-for-a-graph decision rule |
-| `examples/writer_review_graph.py` | The starter graph: researcher → writer → reviewer with a fail loop back to the writer |
-| `examples/state_hygiene_demo.py` | The rogue-write incident, three ways: permissive state ships it, typed state catches it, checkpoints locate it |
-| `examples/routing_demo.py` | Six runs code-routed vs six runs model-routed on identical input |
-| `examples/overkill_demo.py` | "Summarize a PDF" as a five-node graph, taken apart by the auditor |
-| `tests/test_graphlab.py` | Unit tests for all of the above |
+| [`graphlab/state.py`](graphlab/state.py) | `TypedState`: schema-validated, permission-checked shared state with a per-write audit log and deep-copy snapshots |
+| [`graphlab/graph.py`](graphlab/graph.py) | `Node`, `Edge`, `Graph.run()`: conditional routing, loop brakes (`max_steps`), per-run token budgets, replay-safety guard |
+| [`graphlab/checkpoints.py`](graphlab/checkpoints.py) | `Checkpointer`: snapshot after every node; `replay()` restores a snapshot and continues, refusing non-idempotent re-execution unless forced |
+| [`graphlab/routing.py`](graphlab/routing.py) | `code_route` (deterministic predicates) vs `StubModelRouter` (sampled decisions, the debugging hazard) |
+| [`graphlab/review.py`](graphlab/review.py) | `make_reviewer()`: different-model, fresh-context, evidence-anchored, read-only review nodes |
+| [`graphlab/audit.py`](graphlab/audit.py) | Napkin test, collapse candidates, token-cost estimate, and the reach-for-a-graph decision rule |
+| [`examples/writer_review_graph.py`](examples/writer_review_graph.py) | The starter graph: researcher → writer → reviewer with a fail loop back to the writer |
+| [`examples/state_hygiene_demo.py`](examples/state_hygiene_demo.py) | The rogue-write incident, three ways: permissive state ships it, typed state catches it, checkpoints locate it |
+| [`examples/routing_demo.py`](examples/routing_demo.py) | Six runs code-routed vs six runs model-routed on identical input |
+| [`examples/overkill_demo.py`](examples/overkill_demo.py) | "Summarize a PDF" as a five-node graph, taken apart by the auditor |
+| [`tests/test_graphlab.py`](tests/test_graphlab.py) | Unit tests for all of the above |
 
 How the pieces fit: examples build `Graph`s out of `Node`s and edges; `run()`
 drives node functions over one `TypedState`, saving a checkpoint after each
 node; the auditor never executes anything — it judges structure alone.
 
-```mermaid
-flowchart TD
-    subgraph example["writer-review graph (examples/)"]
-        R[researcher<br/>stub-model-a] --> W[writer<br/>stub-model-a]
-        W --> V{reviewer<br/>stub-model-b, fresh context,<br/>evidence-anchored}
-        V -- pass --> E((END))
-        V -- fail --> W
-    end
-    subgraph runtime["graphlab runtime"]
-        G[graph.py<br/>routing, brakes, budgets] --> S[(state.py<br/>typed, permissioned,<br/>write-logged)]
-        G --> C[checkpoints.py<br/>snapshot / replay guard]
-    end
-    subgraph judge["static analysis"]
-        A[audit.py<br/>napkin test, collapse,<br/>cost, verdict]
-    end
-    example -. executed by .-> runtime
-    example -. structure judged by .-> judge
-```
+![Graph-based agent workflows · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

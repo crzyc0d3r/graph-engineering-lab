@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="979" height="1093" viewBox="0 0 979 1093" role="img" aria-labelledby="title description">
+  <title id="title">Graph-based agent workflows · Architecture and data flow</title>
+  <desc id="description">researcher stub-model-a → writer stub-model-a. writer stub-model-a → reviewer stub-model-b, fresh context, evidence-anchored. reviewer stub-model-b, fresh context, evidence-anchored → END (pass). reviewer stub-model-b, fresh context, evidence-anchored → writer stub-model-a (fail). graph.py routing, brakes, budgets → state.py typed, permissioned, write-logged. graph.py routing, brakes, budgets → checkpoints.py snapshot / replay guard. writer-review graph (examples/) → graphlab runtime (executed by). writer-review graph (examples/) → static analysis (structure judged by).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="977" height="1091" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="471" y="8" width="312" height="639" rx="17"/>
+    <rect class="panel" x="8" y="712.5" width="607" height="320.5" rx="17"/>
+    <rect class="panel" x="623" y="701" width="296" height="181" rx="17"/>
+    <g class="gray"><path d="M627,146.29 C627,156.53 627,167.81 627,178.69" class="edge-bg"/><path d="M627,146.29 C627,156.53 627,167.81 627,178.69" class="edge"/><polygon class="arrow" points="630.61,178.39 627,188.69 623.4,178.39"/></g>
+    <g class="gray"><path d="M618.36,269.28 C616.96,276.77 615.73,284.61 615,292.01 613.5,307.12 613.8,323.31 614.99,338.76" class="edge-bg"/><path d="M618.36,269.28 C616.96,276.77 615.73,284.61 615,292.01 613.5,307.12 613.8,323.31 614.99,338.76" class="edge"/><polygon class="arrow" points="618.56,338.18 615.94,348.77 611.38,338.86"/></g>
+    <g class="green"><path d="M627,475.42 C627,498.04 627,523.39 627,544.66" class="edge-bg"/><path d="M627,475.42 C627,498.04 627,523.39 627,544.66" class="edge"/><polygon class="arrow" points="630.61,544.42 627,554.72 623.4,544.42"/></g>
+    <g class="red"><path d="M627,352.83 C627,330.23 627,304.76 627,283.06" class="edge-bg"/><path d="M627,352.83 C627,330.23 627,304.76 627,283.06" class="edge"/><polygon class="arrow" points="623.4,283.3 627,273 630.61,283.3"/></g>
+    <g class="gray"><path d="M376.94,850.91 C343.21,867.95 302.59,888.46 265.43,907.23" class="edge-bg"/><path d="M376.94,850.91 C343.21,867.95 302.59,888.46 265.43,907.23" class="edge"/><polygon class="arrow" points="267.31,910.32 256.49,911.74 264.06,903.88"/></g>
+    <g class="gray"><path d="M451.5,850.71 C451.75,869.03 452.05,891.39 452.31,911.28" class="edge-bg"/><path d="M451.5,850.71 C451.75,869.03 452.05,891.39 452.31,911.28" class="edge"/><polygon class="arrow" points="455.91,910.96 452.45,921.31 448.7,911.06"/></g>
+    <g class="violet"><path d="M547.83,647 C545.1,649.61 542.48,652.28 540,655 527.5,668.74 516,684.54 505.72,700.7" class="edge-bg"/><path d="M547.83,647 C545.1,649.61 542.48,652.28 540,655 527.5,668.74 516,684.54 505.72,700.7" class="edge dash"/><polygon class="arrow" points="508.99,702.27 500.52,709.15 502.85,698.49"/></g>
+    <g class="violet"><path d="M662.09,647 C670.71,660.02 680.29,674.5 690.1,689.32" class="edge-bg"/><path d="M662.09,647 C670.71,660.02 680.29,674.5 690.1,689.32" class="edge dash"/><polygon class="arrow" points="692.99,687.15 695.67,697.72 686.98,691.13"/></g>
+    <rect fill="var(--cluster)" x="479" y="12" width="296" height="34" rx="8"/><text x="627" y="34.6" class="head">writer-review graph (examples/)</text>
+    <rect fill="var(--cluster)" x="224" y="716.5" width="175" height="34" rx="8"/><text x="311.5" y="739.1" class="head">graphlab runtime</text>
+    <rect fill="var(--cluster)" x="699" y="705" width="144" height="34" rx="8"/><text x="771" y="727.6" class="head">static analysis</text>
+    <g class="ink"><rect class="node" x="529.5" y="70" width="195" height="76" rx="14"/><circle class="well" cx="560.5" cy="108" r="20"/><use xlink:href="#i-search" transform="translate(547.3,94.8) scale(.55)"/><text x="648" y="102.5" class="main">researcher</text><text x="648" y="125.5" class="sub">stub-model-a</text></g>
+    <g class="violet"><rect class="node" x="529.5" y="193" width="195" height="76" rx="14"/><circle class="well" cx="560.5" cy="231" r="20"/><use xlink:href="#i-chip" transform="translate(547.3,217.8) scale(.55)"/><text x="648" y="225.5" class="main">writer</text><text x="648" y="248.5" class="sub">stub-model-a</text></g>
+    <g class="amber"><rect class="node" x="502.5" y="353" width="249" height="122" rx="14"/><circle class="well" cx="533.5" cy="414" r="20"/><use xlink:href="#i-split" transform="translate(520.3,400.8) scale(.55)"/><text x="648" y="385.5" class="main">reviewer</text><text x="648" y="408.5" class="sub">stub-model-b, fresh</text><text x="648" y="431.5" class="sub">context,</text><text x="648" y="454.5" class="sub">evidence-anchored</text></g>
+    <g class="green"><rect class="node" x="554" y="559" width="146" height="68" rx="14"/><circle class="well" cx="585" cy="593" r="20"/><use xlink:href="#i-check" transform="translate(571.8,579.8) scale(.55)"/><text x="648" y="599" class="main">END</text></g>
+    <g class="ink"><rect class="node" x="307" y="774.5" width="288" height="76" rx="14"/><circle class="well" cx="338" cy="812.5" r="20"/><use xlink:href="#i-graph" transform="translate(324.8,799.3) scale(.55)"/><text x="472" y="807" class="main">graph.py</text><text x="472" y="830" class="sub">routing, brakes, budgets</text></g>
+    <g class="green"><rect class="node" x="27.5" y="914" width="257" height="99" rx="14"/><circle class="well" cx="58.5" cy="963.5" r="20"/><use xlink:href="#i-db" transform="translate(45.3,950.3) scale(.55)"/><text x="177" y="946.5" class="main">state.py</text><text x="177" y="969.5" class="sub">typed, permissioned,</text><text x="177" y="992.5" class="sub">write-logged</text></g>
+    <g class="violet"><rect class="node" x="311.5" y="925.5" width="283" height="76" rx="14"/><circle class="well" cx="342.5" cy="963.5" r="20"/><use xlink:href="#i-shield" transform="translate(329.3,950.3) scale(.55)"/><text x="474" y="958" class="main">checkpoints.py</text><text x="474" y="981" class="sub">snapshot / replay guard</text></g>
+    <g class="ink"><rect class="node" x="642.5" y="763" width="257" height="99" rx="14"/><circle class="well" cx="673.5" cy="812.5" r="20"/><use xlink:href="#i-code" transform="translate(660.3,799.3) scale(.55)"/><text x="792" y="795.5" class="main">audit.py</text><text x="792" y="818.5" class="sub">napkin test, collapse,</text><text x="792" y="841.5" class="sub">cost, verdict</text></g>
+    <g class="green"><rect class="pill" x="631" y="502" width="56" height="30" rx="10"/><text x="659" y="522.6" class="badge">pass</text></g>
+    <g class="red"><rect class="pill" x="631" y="296.01" width="46" height="30" rx="10"/><text x="654" y="316.61" class="badge">fail</text></g>
+    <g class="violet"><rect class="pill" x="544" y="659" width="116" height="30" rx="10"/><text x="602" y="679.6" class="badge">executed by</text></g>
+    <g class="violet"><rect class="pill" x="694.38" y="659" width="174" height="30" rx="10"/><text x="781.38" y="679.6" class="badge">structure judged by</text></g>
+  </g>
+</svg>
